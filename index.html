@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Breathing Exercise</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(to right, #74ebd5, #9face6);
+            color: white;
+            margin-top: 100px;
+        }
+
+        #phase {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        #counter {
+            font-size: 60px;
+            font-weight: bold;
+        }
+
+        #round {
+            margin-top: 20px;
+            font-size: 20px;
+        }
+
+        button {
+            margin: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: white;
+            color: #333;
+        }
+
+        button:hover {
+            background-color: #f1f1f1;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="phase">Press a button to start</div>
+    <div id="counter"></div>
+    <div id="round"></div>
+
+    <div>
+        <button onclick="startBreathing(10)">Repeat 10 Times</button>
+        <button onclick="startBreathing(15)">Repeat 15 Times</button>
+        <button onclick="startBreathing(30)">Repeat 30 Times</button>
+        <button onclick="startBreathing(50)">Repeat 50 Times</button>
+        <button onclick="startBreathing(100)">Repeat 100 Times</button>
+    </div>
+
+<script>
+let totalRounds = 0;
+let currentRound = 0;
+let interval;
+
+function startBreathing(rounds) {
+    clearInterval(interval);
+    totalRounds = rounds;
+    currentRound = 1;
+    runCycle();
+}
+
+function runCycle() {
+    if (currentRound > totalRounds) {
+        $("#phase").text("Completed!");
+        $("#counter").text("");
+        $("#round").text("");
+        return;
+    }
+
+    $("#round").text("Round " + currentRound + " of " + totalRounds);
+
+    inhalePhase();
+}
+
+function inhalePhase() {
+    runCountdown("Inhale Slowly", 4, holdPhase);
+}
+
+function holdPhase() {
+    runCountdown("Hold", 4, exhalePhase);
+}
+
+function exhalePhase() {
+    runCountdown("Exhale", 6, function() {
+        currentRound++;
+        runCycle();
+    });
+}
+
+function runCountdown(text, seconds, callback) {
+    $("#phase").text(text);
+    let timeLeft = seconds;
+    $("#counter").text(timeLeft);
+
+    interval = setInterval(function() {
+        timeLeft--;
+        $("#counter").text(timeLeft);
+
+        if (timeLeft <= 0) {
+            clearInterval(interval);
+            callback();
+        }
+    }, 1000);
+}
+</script>
+
+</body>
+</html>
